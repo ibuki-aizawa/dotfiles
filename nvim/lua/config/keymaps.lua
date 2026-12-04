@@ -13,6 +13,68 @@ vim.keymap.set('c', '%\t', "getcmdtype() == ':' ? expand('%') : '%%'", { expr = 
 vim.keymap.set('c', '%p\t', "getcmdtype() == ':' ? expand('%:p') : '%:p'", { expr = true })
 vim.keymap.set('c', '%h\t', "getcmdtype() == ':' ? expand('%:h') . '/' : '%:h'", { expr = true })
 
+-- Alt+c: クリップボードにコピー
+vim.keymap.set({ "n", "v" }, "<M-c>", '"+y', {
+  desc = "Copy to clipboard",
+})
+
+-- Alt+v: クリップボードから貼り付け
+vim.keymap.set("n", "<M-v>", '"+p', {
+  desc = "Paste from clipboard",
+})
+
+vim.keymap.set("i", "<M-v>", '<C-r>+', {
+  desc = "Paste from clipboard",
+})
+
+-- Emacs-like movement in Insert mode
+
+local keymap = vim.keymap.set
+local opts = { noremap = true, silent = true }
+
+-- Emacs-like keybindings for Insert mode only.
+-- Normal / Visual mode are untouched.
+
+local map = vim.keymap.set
+local opts = { noremap = true, silent = true }
+
+local mappings = {
+  -- Character movement
+  ["<C-f>"] = "<Right>",
+  ["<C-b>"] = "<Left>",
+
+  -- Line movement
+  ["<C-n>"] = "<Down>",
+  ["<C-p>"] = "<Up>",
+  ["<C-a>"] = "<C-o>0",
+  ["<C-e>"] = "<C-o>$",
+
+  -- Word movement
+  ["<M-f>"] = "<C-o>e",
+  ["<M-b>"] = "<C-o>b",
+
+  -- Word deletion
+  ["<M-d>"] = "<C-o>dw",
+  ["<M-BS>"] = "<C-o>dB",
+
+  -- Line deletion
+  ["<C-k>"] = "<C-o>D",
+  ["<C-u>"] = "<C-o>d0",
+
+  -- Character deletion
+  ["<C-h>"] = "<BS>",
+  ["<C-d>"] = "<Del>",
+
+  -- Buffer movement
+  ["<M-<>"] = "<C-o>gg",
+  ["<M->>"] = "<C-o>G",
+}
+
+for lhs, rhs in pairs(mappings) do
+  map("i", lhs, rhs, opts)
+end
+
+
 -- ]n / [n で数字へジャンプ
 -- vim.keymap.set('n', ']n', function() vim.fn.search([[\d\+]], 'W') end, { desc = "Next number" })
 -- vim.keymap.set('n', '[n', function() vim.fn.search([[\d\+]], 'bW') end, { desc = "Prev number" })
@@ -87,16 +149,16 @@ end, { desc = "Improved gf with line number support" })
 --   return vim.fn.pumvisible() == 1 and '<C-n>' or '<Down>'
 -- end, { expr = true, replace_keycodes = true, desc = 'Next item or Down' })
 
-keymap('i', '<C-f>', '<Right>', opts);
--- vimのデフォルトの <C-d> はインデントを減らす
-keymap('i', '<C-b>', '<Left>', opts);
-
--- vimのデフォルトの <C-a> は前回の挿入で入力した文字列を入力する
-keymap('i', '<C-a>', '<Home>', opts);
--- vimのデフォルトの <C-e> は下の行の文字を入力
-keymap('i', '<C-e>', '<End>', opts);
--- vimのデフォルトの <C-k> は特殊文字入力
-keymap('i', '<C-k>', '<C-o>D', opts);
+-- keymap('i', '<C-f>', '<Right>', opts);
+-- -- vimのデフォルトの <C-d> はインデントを減らす
+-- keymap('i', '<C-b>', '<Left>', opts);
+--
+-- -- vimのデフォルトの <C-a> は前回の挿入で入力した文字列を入力する
+-- keymap('i', '<C-a>', '<Home>', opts);
+-- -- vimのデフォルトの <C-e> は下の行の文字を入力
+-- keymap('i', '<C-e>', '<End>', opts);
+-- -- vimのデフォルトの <C-k> は特殊文字入力
+-- keymap('i', '<C-k>', '<C-o>D', opts);
 
 -- 上下の移動
 -- keymap('i', '<C-n>', '<Down>', opts)

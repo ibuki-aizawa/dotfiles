@@ -68,6 +68,7 @@ function cd {
 
 # 直前に開いたファイルを開く
 function vr { nvim -c "normal '0" $args }
+function e { emacs -nw }
 
 function gs { git status $args }
 # gnu diff を使用する
