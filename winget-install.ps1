@@ -8,6 +8,6 @@ winget install fzf
 
 # telescope-fzf-native.nvim のビルド用 (gcc, make, cmake)
 winget install BrechtSanders.WinLibs.POSIX.UCRT.LLVM
-winget install GnuWin32.Make
+winget install ezwinports.make
 # Add to Path: C:\Program Files (x86)\GnuWin32\bin
 winget install cmake
