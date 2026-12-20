@@ -1,6 +1,7 @@
 
 sudo apt update -y
 
+sudo apt install -y curl
 sudo apt install -y gcc
 sudo apt install -y make
 sudo apt install -y gdb
