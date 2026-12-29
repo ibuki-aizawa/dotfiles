@@ -8,3 +8,5 @@ coc-settings.json
 sample.*
 
 *.patch
+
+eln-cache/

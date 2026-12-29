@@ -1,7 +1,7 @@
 
 require('telescope').setup({
   defaults ={
-    layout_strategy = "current_buffer",
+    -- layout_strategy = "current_buffer",
     border = false,
   },
   extensions = {
