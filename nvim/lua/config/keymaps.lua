@@ -44,8 +44,8 @@ local mappings = {
   ["<C-b>"] = "<Left>",
 
   -- Line movement
-  ["<C-n>"] = "<Down>",
-  ["<C-p>"] = "<Up>",
+  -- ["<C-n>"] = "<Down>",
+  -- ["<C-p>"] = "<Up>",
   ["<C-a>"] = "<C-o>0",
   ["<C-e>"] = "<C-o>$",
 
