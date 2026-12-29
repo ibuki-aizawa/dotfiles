@@ -70,10 +70,16 @@ local mappings = {
   ["<M->>"] = "<C-o>G",
 }
 
+-- K は lsp のホバーに割当たっているため、Man を gK に逃がす
+vim.keymap.set('n', 'gK', function()
+  -- カウント未指定時はセクションを渡さず、ftplugin の b:man_default_sects (C なら 3,2) に任せる
+  local section = vim.v.count > 0 and vim.v.count or ''
+  vim.cmd(section .. 'Man ' .. vim.fn.expand('<cword>'))
+end, { desc = 'Open man page' })
+
 for lhs, rhs in pairs(mappings) do
   map("i", lhs, rhs, opts)
 end
-
 
 -- ]n / [n で数字へジャンプ
 -- vim.keymap.set('n', ']n', function() vim.fn.search([[\d\+]], 'W') end, { desc = "Next number" })

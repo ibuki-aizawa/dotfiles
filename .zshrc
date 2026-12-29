@@ -397,3 +397,4 @@ compinit
 # End of Docker CLI completions
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
+export PATH="$HOME/sdk/go1.27.5/bin:$PATH"

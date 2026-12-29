@@ -28,7 +28,7 @@ sudo apt install -y fd-find
 # mkdir -p ~/.local/bin
 # ln -s $(which fdfind) ~/.local/bin/fd
 
-sudo apt install -y emacs
+# sudo apt install -y emacs
 sudo apt install -y zsh
 
 sudo apt upgrade -y
